@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Music Universe — A cinematic interactive music experience. Choose your sound and enter the universe." />
+  <title>MUSIC UNIVERSE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;300;400;500;600;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============== INTRO SCREEN ============== -->
+  <div id="intro-screen">
+    <canvas id="star-canvas"></canvas>
+
+    <div id="intro-content">
+      <div id="intro-loader">
+        <div class="loader-ring"></div>
+        <div class="loader-ring"></div>
+        <div class="loader-ring"></div>
+        <div class="loader-percent">0%</div>
+      </div>
+      <div id="intro-title">
+        <span class="intro-letter" style="--i:0">M</span>
+        <span class="intro-letter" style="--i:1">U</span>
+        <span class="intro-letter" style="--i:2">S</span>
+        <span class="intro-letter" style="--i:3">I</span>
+        <span class="intro-letter" style="--i:4">C</span>
+        <span class="intro-space"> </span>
+        <span class="intro-letter" style="--i:5">U</span>
+        <span class="intro-letter" style="--i:6">N</span>
+        <span class="intro-letter" style="--i:7">I</span>
+        <span class="intro-letter" style="--i:8">V</span>
+        <span class="intro-letter" style="--i:9">E</span>
+        <span class="intro-letter" style="--i:10">R</span>
+        <span class="intro-letter" style="--i:11">S</span>
+        <span class="intro-letter" style="--i:12">E</span>
+      </div>
+      <p id="intro-subtitle">Choose your sound.</p>
+      <button id="enter-btn" aria-label="Enter Music Universe">
+        <span class="btn-text">Enter</span>
+        <span class="btn-glow"></span>
+      </button>
+    </div>
+
+    <div id="intro-particles-container"></div>
+  </div>
+
+  <!-- ============== MAIN APP ============== -->
+  <div id="app" class="hidden">
+
+    <!-- Background canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Ambient glow orbs -->
+    <div id="glow-orbs">
+      <div class="glow-orb" id="orb1"></div>
+      <div class="glow-orb" id="orb2"></div>
+      <div class="glow-orb" id="orb3"></div>
+    </div>
+
+    <!-- Top bar -->
+    <header id="top-bar">
+      <div id="clock-display" aria-label="Current time">00:00</div>
+      <div id="top-controls">
+        <button id="btn-battery" class="icon-btn" title="Battery Save Mode" aria-label="Toggle battery save mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2"/><rect x="4" y="9" width="8" height="6" fill="currentColor" opacity=".4"/></svg>
+        </button>
+        <button id="btn-mute" class="icon-btn" title="Mute Ambient" aria-label="Toggle mute">
+          <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <svg class="icon-mute hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+        <button id="btn-fullscreen" class="icon-btn" title="Fullscreen" aria-label="Toggle fullscreen">
+          <svg class="icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          <svg class="icon-compress hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- World title -->
+    <div id="world-title-display">
+      <span id="world-icon">🎧</span>
+      <span id="world-name">CHILL</span>
+    </div>
+
+    <!-- Visualizer canvas -->
+    <canvas id="visualizer-canvas"></canvas>
+
+    <!-- World cards container -->
+    <div id="world-cards-wrapper">
+      <button id="btn-scroll-left" class="nav-btn" aria-label="Scroll left">←</button>
+      
+      <section id="world-cards" aria-label="Music worlds">
+        <div class="world-card" data-world="chill" id="card-chill" role="button" tabindex="0" aria-label="Enter Chill world">
+          <div class="card-bg"></div>
+          <div class="card-glow"></div>
+          <div class="card-icon">🎧</div>
+          <div class="card-name">Chill</div>
+          <div class="card-desc">slow waves · soft light</div>
+        </div>
+        <div class="world-card" data-world="night" id="card-night" role="button" tabindex="0" aria-label="Enter Night world">
+          <div class="card-bg"></div>
+          <div class="card-glow"></div>
+          <div class="card-icon">🌙</div>
+          <div class="card-name">Night</div>
+          <div class="card-desc">neon city · deep dark</div>
+        </div>
+        <div class="world-card" data-world="energy" id="card-energy" role="button" tabindex="0" aria-label="Enter Energy world">
+          <div class="card-bg"></div>
+          <div class="card-glow"></div>
+          <div class="card-icon">⚡</div>
+          <div class="card-name">Energy</div>
+          <div class="card-desc">pulse · power · motion</div>
+        </div>
+        <div class="world-card" data-world="rain" id="card-rain" role="button" tabindex="0" aria-label="Enter Rain world">
+          <div class="card-bg"></div>
+          <div class="card-glow"></div>
+          <div class="card-icon">☔</div>
+          <div class="card-name">Rain</div>
+          <div class="card-desc">drops · glass · haze</div>
+        </div>
+        <div class="world-card" data-world="random" id="card-random" role="button" tabindex="0" aria-label="Enter Random world">
+          <div class="card-bg"></div>
+          <div class="card-glow"></div>
+          <div class="card-icon">✨</div>
+          <div class="card-name">Random</div>
+          <div class="card-desc">infinite · surprise</div>
+        </div>
+      </section>
+
+      <button id="btn-scroll-right" class="nav-btn" aria-label="Scroll right">→</button>
+    </div>
+
+    <!-- Particle interaction canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Rain canvas -->
+    <canvas id="rain-canvas" class="hidden"></canvas>
+
+    <!-- Constellation canvas -->
+    <canvas id="constellation-canvas"></canvas>
+
+    <!-- ============ PLAYER ============ -->
+    <div id="player-panel">
+      <div id="player-track-info">
+        <div id="track-art">
+          <div id="track-art-ring"></div>
+          <span id="track-emoji">🎵</span>
+        </div>
+        <div id="track-text">
+          <div id="track-title">No track loaded</div>
+          <div id="track-artist">Upload or select a playlist</div>
+        </div>
+      </div>
+
+      <div id="player-seek">
+        <span id="time-current">0:00</span>
+        <div id="seek-bar-wrap">
+          <div id="seek-bar-bg">
+            <div id="seek-bar-progress"></div>
+            <div id="seek-bar-thumb"></div>
+          </div>
+        </div>
+        <span id="time-total">0:00</span>
+      </div>
+
+      <div id="player-controls">
+        <button id="btn-prev" class="ctrl-btn" aria-label="Previous track">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+        </button>
+        <button id="btn-play" class="ctrl-btn play-btn" aria-label="Play/Pause">
+          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-pause hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <button id="btn-next" class="ctrl-btn" aria-label="Next track">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zm2-8.14 5.5 3.64L8 17.14V9.86zM16 6h2v12h-2z"/></svg>
+        </button>
+      </div>
+
+      <div id="player-volume">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.7" aria-label="Volume" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      </div>
+
+      <!-- Upload & Playlist toggle -->
+      <div id="player-extras">
+        <label id="upload-label" for="upload-input" title="Upload your music" aria-label="Upload music">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+          Upload
+        </label>
+        <input type="file" id="upload-input" accept="audio/*" multiple hidden aria-label="Upload audio files" />
+        <button id="btn-playlist" class="extra-btn" aria-label="Toggle playlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          Playlist
+        </button>
+      </div>
+    </div>
+
+    <!-- ======= PLAYLIST PANEL ======= -->
+    <div id="playlist-panel" class="hidden" aria-label="Playlist">
+      <div id="playlist-header">
+        <span>Playlist</span>
+        <button id="btn-close-playlist" aria-label="Close playlist">✕</button>
+      </div>
+      <ul id="playlist-list" role="listbox" aria-label="Track list"></ul>
+    </div>
+
+    <!-- Ripple + burst effects layer -->
+    <div id="effects-layer"></div>
+
+    <!-- Exit overlay -->
+    <div id="exit-overlay" class="hidden">
+      <canvas id="exit-canvas"></canvas>
+      <p id="exit-text">Every sound creates a universe.</p>
+    </div>
+
+    <!-- Dancing GIF container -->
+    <div id="dancer-container">
+      <div class="sparkle-effect"></div>
+      <img id="dancer-gif" src="" alt="Dancing Character" />
+      <img id="dancer-gif-extra" class="hidden" src="" alt="Extra Dancing Character" />
+    </div>
+
+  </div><!-- end #app -->
+
+  <script src="script.js"></script>
+</body>
+</html>
